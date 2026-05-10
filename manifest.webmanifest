@@ -1,0 +1,10 @@
+{
+  "name": "BTC 4小时预测",
+  "short_name": "BTC预测",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101418",
+  "theme_color": "#101418",
+  "orientation": "portrait",
+  "icons": []
+}

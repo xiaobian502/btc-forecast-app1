@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101418" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="BTC预测" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>BTC 4小时预测</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">BTC 4H Forecast</p>
+          <h1>比特币 4 小时预测</h1>
+        </div>
+        <button id="refreshButton" class="icon-button" aria-label="刷新">
+          <span aria-hidden="true">↻</span>
+        </button>
+      </header>
+
+      <section id="statusBanner" class="status-banner" hidden></section>
+
+      <section id="predictView" class="view active">
+        <div class="signal-panel" id="signalPanel">
+          <div class="signal-label">当前结论</div>
+          <div id="signalText" class="signal-text">等待数据</div>
+          <div id="signalDetail" class="signal-detail">点击刷新开始预测</div>
+        </div>
+
+        <div class="price-strip">
+          <div>
+            <span>当前价</span>
+            <strong id="currentPrice">--</strong>
+          </div>
+          <div>
+            <span>规则分数</span>
+            <strong id="scoreValue">--</strong>
+          </div>
+          <div>
+            <span>数据源</span>
+            <strong id="sourceValue">--</strong>
+          </div>
+        </div>
+
+        <section class="section">
+          <div class="section-title">
+            <h2>预测依据</h2>
+            <span id="updatedAt">未更新</span>
+          </div>
+          <div id="reasonList" class="reason-list"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-title">
+            <h2>价格走势</h2>
+            <span>最近小时线</span>
+          </div>
+          <canvas id="priceChart" width="720" height="320"></canvas>
+        </section>
+      </section>
+
+      <section id="backtestView" class="view">
+        <section class="section">
+          <div class="section-title">
+            <h2>回测时长</h2>
+            <span>样本外验证</span>
+          </div>
+          <div class="segmented" id="daysSelector">
+            <button data-days="30">30天</button>
+            <button data-days="90">90天</button>
+            <button data-days="180" class="selected">180天</button>
+            <button data-days="365">365天</button>
+            <button data-days="730">730天</button>
+          </div>
+          <button id="runBacktestButton" class="primary-button">开始回测</button>
+        </section>
+
+        <section class="metric-grid">
+          <div class="metric">
+            <span>UP/DOWN 胜率</span>
+            <strong id="btPrecision">--</strong>
+          </div>
+          <div class="metric">
+            <span>信号覆盖率</span>
+            <strong id="btCoverage">--</strong>
+          </div>
+          <div class="metric">
+            <span>信号次数</span>
+            <strong id="btSignals">--</strong>
+          </div>
+          <div class="metric">
+            <span>FLAT 准确率</span>
+            <strong id="btFlat">--</strong>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-title">
+            <h2>样本分布</h2>
+            <span id="btSamples">--</span>
+          </div>
+          <div class="distribution">
+            <div><span>上涨</span><strong id="distUp">--</strong></div>
+            <div><span>下跌</span><strong id="distDown">--</strong></div>
+            <div><span>区间</span><strong id="distFlat">--</strong></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-title">
+            <h2>解读</h2>
+          </div>
+          <p id="backtestNote" class="note">选择时长后开始回测。胜率需要和覆盖率一起看。</p>
+        </section>
+      </section>
+    </main>
+
+    <nav class="tabbar">
+      <button class="tab active" data-tab="predictView">预测</button>
+      <button class="tab" data-tab="backtestView">回测</button>
+    </nav>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
